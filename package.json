@@ -1,0 +1,27 @@
+{
+  "name": "voice-chat-trying",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Small Gemini inference playground for fast text, audio, and Live API experiments.",
+  "main": "src/main.js",
+  "scripts": {
+    "app": "electron .",
+    "app:dev": "ELECTRON_DEV=1 electron .",
+    "lint": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js && node --check src/gemini-live-service.js",
+    "text": "node scripts/text-inference.mjs",
+    "make-audio": "node scripts/make-test-audio.mjs",
+    "audio": "node scripts/audio-inference.mjs",
+    "live:text": "node scripts/live-text.mjs",
+    "live:audio": "node scripts/live-audio-file.mjs",
+    "smoke": "npm run text && npm run make-audio && npm run audio"
+  },
+  "dependencies": {
+    "@google/genai": "^1.33.0",
+    "dotenv": "^17.2.3",
+    "wavefile": "^11.0.0"
+  },
+  "devDependencies": {
+    "electron": "^42.2.0"
+  }
+}

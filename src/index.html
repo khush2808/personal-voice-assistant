@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Chat Assistant</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-mode="idle">
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Voice Chat</h1>
+          <p data-status>idle</p>
+        </div>
+        <select data-model-select aria-label="Live model"></select>
+      </header>
+
+      <section class="conversation" data-transcript aria-label="Conversation transcript">
+        <article class="empty">
+          <span>Ready</span>
+          <p>Tap the microphone and speak.</p>
+        </article>
+      </section>
+
+      <p class="error" data-error hidden></p>
+
+      <footer class="controls">
+        <button class="mic" data-mic-button type="button" aria-label="Toggle microphone">
+          <span class="mic-icon"></span>
+        </button>
+      </footer>
+
+      <audio data-audio></audio>
+    </main>
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>
